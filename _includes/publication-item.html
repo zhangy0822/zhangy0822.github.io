@@ -1,0 +1,7 @@
+<article class="publication" id="{{ paper.id }}" data-type="{{ paper.type }}" data-role="{% if paper.role == 'First author' %}first{% elsif paper.role == 'Corresponding author' or paper.role == 'Co-corresponding author' %}corresponding{% else %}coauthor{% endif %}">
+  <div class="publication-topline"><span class="venue-label">{{ paper.type }} · {{ paper.year }}</span><span class="role{% if paper.role == 'Corresponding author' or paper.role == 'Co-corresponding author' %} role-corresponding{% elsif paper.role == 'First author' %} role-first{% endif %}">{{ paper.role }}</span></div>
+  <h3><a href="{{ paper.paper | escape }}">{{ paper.title }}</a></h3>
+  <p class="authors">{{ paper.authors | escape | replace: 'Y. Zhang', '<strong>Y. Zhang</strong>' }}</p>
+  <p class="venue">{{ paper.venue }}</p>
+  <div class="paper-links"><a href="{{ paper.paper | escape }}">{% if paper.paper == paper.scholar %}Details{% else %}Paper{% endif %} <span aria-hidden="true">↗</span><span class="sr-only"> for {{ paper.title }}</span></a>{% if paper.code != '' %}<a href="{{ paper.code }}">Code <span aria-hidden="true">↗</span><span class="sr-only"> for {{ paper.title }}</span></a>{% endif %}</div>
+</article>

@@ -1,36 +1,13 @@
 ---
-layout: archive
-title: "Publications"
+layout: academic
+title: Publications
 permalink: /publications/
-author_profile: true
+publication_search: true
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+<div class="page-intro"><p class="eyebrow">Research output</p><h1>Publications</h1><p>Accepted and published work in multimodal learning, computer vision, and embodied intelligence.</p><p class="page-note">Authorship roles are indicated for each paper. <a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a></p></div>
+<div class="publication-tools" hidden>
+<label for="paper-search" class="search-label">Search publications</label><input id="paper-search" type="search" placeholder="Search by title, venue, author, or year…" autocomplete="off">
+<div class="filter-row"><div class="filter-buttons" role="group" aria-label="Filter publications by authorship"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="first" aria-pressed="false">First author</button><button type="button" data-filter="corresponding" aria-pressed="false">Corresponding author</button><button type="button" data-filter="coauthor" aria-pressed="false">Other co-authored</button></div><p id="paper-count" aria-live="polite">{{ site.data.publications.size }} papers</p></div>
+</div>
+<div id="publication-list">{% assign years = site.data.publications | group_by: 'year' %}{% for year in years %}<section class="publication-year" aria-labelledby="year-{{ year.name }}"><h2 class="year-heading" id="year-{{ year.name }}">{{ year.name }}</h2>{% for paper in year.items %}{% include publication-item.html %}{% endfor %}</section>{% endfor %}</div>
+<p id="no-papers" hidden>No publications match your search.</p>

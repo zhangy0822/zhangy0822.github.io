@@ -1,96 +1,51 @@
-# Academic Pages
-**Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.**
+# Yan Zhang — Academic Website
 
-![Academic Pages template example](images/homepage.png "Academic Pages template example")
+Personal academic website: https://zhangy0822.github.io
 
-# Getting Started
+## 日常更新
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your public repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+- `_pages/about.md`：个人介绍、近期动态、精选论文和项目奖励。
+- `_data/publications.json`：论文信息。首页精选论文、论文列表和 CV 共用这一份数据。
+- `_pages/cv.md`：任职、教育、项目、荣誉与学术服务。
+- `_config.yml`：邮箱、单位与社交主页。
+- `assets/css/academic.css`：页面样式。
 
-See more info at https://academicpages.github.io/
+论文只收录已录用或正式发表的工作；第一作者、通讯作者和共同通讯作者按本人确认的信息标注。`selected: true` 表示在首页展示。新增论文时保持按年份从新到旧排列，未正式发表的已录用论文应在 `venue` 中注明 Accepted。
 
-## Running locally
+## 本地预览与发布
 
-When you are initially working on your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
+### 这台 Mac 上的双击预览
 
-1. Clone the repository and made updates as detailed above.
+1. 修改源码并保存。
+2. 在网站文件夹里双击 `生成网站预览.command`。
+3. 等待提示“预览已更新”，浏览器会打开 `local/preview/index.html`；可以点击 About、Publications、CV 检查三个页面。
+4. 每次再修改源码后，重新双击一次。仅刷新旧页面不会重新生成；如果浏览器仍显示旧内容，生成完成后按 ⌘R 刷新。
 
-### Using a different IDE
-1. Make sure you have ruby-dev, bundler, and nodejs installed
-    
-    On most Linux distribution and [Windows Subsystem Linux](https://learn.microsoft.com/en-us/windows/wsl/about) the command is:
-    ```bash
-    sudo apt install ruby-dev ruby-bundler nodejs
-    ```
-    If you see error `Unable to locate package ruby-bundler`, `Unable to locate package nodejs `, run the following:
-    ```bash
-    sudo apt update && sudo apt upgrade -y
-    ```
-    then try run `sudo apt install ruby-dev ruby-bundler nodejs` again.
+这个工具只生成本地静态副本，不会执行 Git 提交、上传或发布。预览结果可以直接双击打开，不需要一直运行服务器。请修改源码，勿直接修改生成的 HTML。
 
-    On MacOS the commands are:
-    ```bash
-    brew install ruby
-    brew install node
-    gem install bundler
-    ```
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
+本机依赖已保存在 `local/preview-runtime`，请保留这个目录；它和预览结果都被 Git 忽略，不会随仓库上传。这个环境适用于当前 Mac，换电脑后需要重新配置。生成失败时会保留已有预览，详细信息在 `local/preview-build.log`。
 
-    If you see file permission error like `Fetching bundler-2.6.3.gem ERROR:  While executing gem (Gem::FilePermissionError) You don't have write permissions for the /var/lib/gems/3.2.0 directory.` or `Bundler::PermissionError: There was an error while trying to write to /usr/local/bin.`
-    Install Gems Locally (Recommended):
-    ```bash
-    bundle config set --local path 'vendor/bundle'
-    ```
-    then try run `bundle install` again. If succeeded, you should see a folder called `vendor` and `.bundle`.
+也可以在网站目录中运行：
 
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
-    You may also try `bundle exec jekyll serve -l -H localhost` to ensure jekyll to use specific dependencies on your own local machine.
-
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
-
-## Using Docker
-
-Working from a different OS, or just want to avoid installing dependencies? You can use the provided `Dockerfile` to build a container that will run the site for you if you have [Docker](https://www.docker.com/) installed.
-
-You can build and execute the container by running the following command in the repository:
-
-```bash
-chmod -R 777 .
-docker compose up
+```sh
+./生成网站预览.command
 ```
 
-You should now be able to access the website from `localhost:4000`.
+### 常规 Jekyll 预览与发布
 
-### Using the DevContainer in VS Code
+项目沿用 Jekyll / GitHub Pages。安装受支持版本的 Ruby 和 Bundler 后，在本目录运行：
 
-If you are using [Visual Studio Code](https://code.visualstudio.com/) you can use the [Dev Container](https://code.visualstudio.com/docs/devcontainers/containers) that comes with this Repository. Normally VS Code detects that a development coontainer configuration is available and asks you if you want to use the container. If this doesn't happen you can manually start the container by **F1->DevContainer: Reopen in Container**. This restarts your VS Code in the container and automatically hosts your academic page locally on http://localhost:4000. All changes will be updated live to that page after a few seconds.
+```sh
+bundle install
+bundle exec jekyll serve
+```
 
-# Maintenance
+打开终端显示的本地网址预览。确认内容后，可在 GitHub Desktop 中检查 Changes，填写说明，Commit to master，再点击 Push origin。网站是否更新以仓库的 GitHub Pages 构建结果为准。
 
-Bug reports and feature requests to the template should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
+本次整理未执行 commit、push 或网站发布。原始 Word 简历和私人联系方式未加入仓库。
 
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
+## 内容说明
 
-## Bugfixes and enhancements
+论文题目、作者顺序和链接根据作者的 Google Scholar 主页核对；作者身份由本人确认。HiCer 按正式卷期记为 2025 年，iEBAKER 按正式卷期记为 2026 年（2025 年录用）。未录用的 arXiv 预印本未收录。TAP-RAG 已由本人确认于 2026 年 8 月录用至 Findings of EMNLP，作为共同通讯作者论文收录。News 使用本人确认的录用或获奖月份，与期刊卷期年份区分；首页保持 6 篇第一作者或通讯作者代表作。
 
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
-
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch.
-
----
-<div align="center">
-    
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
-[![GitHub contributors](https://img.shields.io/github/contributors/academicpages/academicpages.github.io.svg)](https://github.com/academicpages/academicpages.github.io/graphs/contributors)
-[![GitHub release](https://img.shields.io/github/v/release/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/releases/latest)
-[![GitHub license](https://img.shields.io/github/license/academicpages/academicpages.github.io?color=blue)](https://github.com/academicpages/academicpages.github.io/blob/master/LICENSE)
-
-[![GitHub stars](https://img.shields.io/github/stars/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io)
-[![GitHub forks](https://img.shields.io/github/forks/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/fork)
-</div>
+未使用的原模板示例内容保留在源码中，但已从网站构建中排除。网站基于 [Academic Pages](https://github.com/academicpages/academicpages.github.io) 与 Jekyll，保留原模板许可证。
