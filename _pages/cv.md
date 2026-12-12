@@ -12,6 +12,7 @@ redirect_from:
 <section class="cv-section"><h2>Education</h2><div class="timeline-item"><p class="time">Sep 2021 – Jun 2025</p><div><h3>Tianjin University</h3><p>Ph.D. in Information and Communication Engineering<br>Advisor: <a href="https://seea.tju.edu.cn/info/1014/1447.htm">Prof. Zhong Ji</a></p></div></div><div class="timeline-item"><p class="time">Sep 2018 – Jan 2021</p><div><h3>Tianjin University</h3><p>Master of Engineering<br>Advisors: Jun Zhang and Prof. Ping Wang</p></div></div></section>
 <section class="cv-section"><h2>Research interests</h2><p>Multimodal models and computer vision; counterfactual reasoning; vision-language-action models; cross-modal retrieval and representation learning.</p></section>
 <section class="cv-section"><h2>Grants & fellowships</h2><ul class="dated-list">
+<li><span>Dec 2026</span><div>China Postdoctoral Science Foundation, General Program (80th batch)<small lang="zh-CN">中国博士后科学基金第80批面上项目</small></div></li>
 <li><span>Aug 2026</span><div>National Natural Science Foundation of China, Young Scientists Fund (Category C)<small lang="zh-CN">国家自然科学基金青年科学基金项目（C类）</small></div></li>
 <li><span>Jun 2026</span><div>National Postdoctoral Researcher Support Program (Category C)<small lang="zh-CN">国家资助博士后研究人员计划（C档）</small></div></li>
 <li><span>Dec 2025</span><div>Tsinghua University Shuimu Scholar Program</div></li>

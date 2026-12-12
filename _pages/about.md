@@ -30,6 +30,7 @@ redirect_from:
 </section>
 <section class="section" aria-labelledby="news-title"><div class="section-heading"><h2 id="news-title">News</h2></div>
 <ul class="news-list">
+<li><time datetime="2026-12">Dec 2026</time><span><span class="news-icon" aria-hidden="true">🏆</span> Awarded a <strong>China Postdoctoral Science Foundation General Program grant (80th batch)</strong>.</span></li>
 <li><time datetime="2026-09">Sep 2026</time><span><span class="news-icon" aria-hidden="true">🎉</span> <a href="https://arxiv.org/abs/2608.04396"><strong>CofactVLA</strong></a> has been accepted to <strong>NeurIPS 2026</strong>. <span class="role role-first">First author</span></span></li>
 <li><time datetime="2026-08">Aug 2026</time><span><span class="news-icon" aria-hidden="true">🎉</span> <a href="https://arxiv.org/abs/2607.18917"><strong>TAP-RAG: Task-Aware Policy Control for Long-Document Multimodal Question Answering</strong></a> has been accepted to <strong>Findings of EMNLP 2026</strong>. <span class="role role-corresponding">Co-corresponding author</span></span></li>
 <li><time datetime="2026-08">Aug 2026</time><span><span class="news-icon" aria-hidden="true">🏆</span> Awarded the <strong>NSFC Young Scientists Fund (Category C)</strong>.</span></li>
@@ -46,6 +47,7 @@ redirect_from:
 <section class="section" aria-labelledby="grants-title">
   <div class="section-heading"><h2 id="grants-title">Grants &amp; awards</h2></div>
   <ul class="dated-list">
+    <li><span>Dec 2026</span><div>China Postdoctoral Science Foundation, General Program (80th batch)</div></li>
     <li><span>Aug 2026</span><div>National Natural Science Foundation of China, Young Scientists Fund (Category C)</div></li>
     <li><span>Jun 2026</span><div>National Postdoctoral Researcher Support Program (Category C)</div></li>
     <li><span>Dec 2025</span><div>Tsinghua University Shuimu Scholar Program</div></li>
